@@ -1,0 +1,15 @@
+@startuml
+skinparam defaultFontName Verdana
+title Tra cứu thông tin tồn kho
+hide footbox
+autonumber "<b>[0]"
+
+DAC -> Inventory: request quantity of product
+note left
+ Rest Api
+ GET param: man
+end note
+Inventory -> DAC: response quantity
+
+
+@enduml

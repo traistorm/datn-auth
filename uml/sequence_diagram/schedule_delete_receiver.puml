@@ -1,0 +1,19 @@
+@startuml
+skinparam defaultFontName Verdana
+title Schedule Report - Create/Update Receiver
+hide footbox
+autonumber "<b>[0]"
+
+User -> Webapp: call delete function
+note left
+  param: id_receiver
+end note
+Webapp -> ReceiverEndPoint: send request
+ReceiverEndPoint -> ReceiverService: call deleteOne function
+ReceiverService -> ReceiverService: do delete receiver by id
+ReceiverService -> ReceiverEndPoint: response message (successfully or failed)
+ReceiverEndPoint -> Webapp: response message
+Webapp -> User: response message
+
+@enduml
+

@@ -1,0 +1,1 @@
+alter table dac_transfer_items add column note  varchar(500) default null;

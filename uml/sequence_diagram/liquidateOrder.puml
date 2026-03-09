@@ -1,0 +1,12 @@
+@startuml
+skinparam defaultFontName Verdana
+title Luồng thanh lý đơn hàng
+hide footbox
+autonumber "<b>[0]"
+User -> Webapp : liquidate order
+Webapp -> OrderService: call liquidate function
+OrderService ->OrderService: update
+OrderService ->ContractService: call update function
+OrderService --> Webapp: response message
+Webapp --> User : alert message
+@enduml

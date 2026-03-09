@@ -1,0 +1,29 @@
+@startuml
+skinparam defaultFontName Verdana
+title Schedule Report -  Active Send Mail
+hide footbox
+autonumber "<b>[0]"
+
+User -> Webapp: call send mail function
+note left
+    Object {
+        id
+        typeReports
+    }
+end note
+Webapp -> Webapp: validate model
+alt Check -> valid
+Webapp -> ReportEndPoint: send request
+ReportEndPoint ->ScheduleReportService: call report function
+ScheduleReportService -> ScheduleReportService: statistics data
+ScheduleReportService -> renderChartService : send data to render chart
+renderChartService -> NodeServer : call function renderByNodeServer(data) and wait response
+NodeServer -> NodeServer: render Chart and save in folder attachment/reports
+NodeServer -> renderChartService: send response status(successfully/failed)
+renderChartService -> ScheduleReportService  : send path image/id
+ScheduleReportService -> MailService: send template mail
+MailService  -> Receiver : send  mail
+else Check -> not valid
+    Webapp -> User : messenger error validate
+end
+@enduml

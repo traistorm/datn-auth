@@ -1,0 +1,15 @@
+@startuml
+skinparam defaultFontName Verdana
+title Luồng gửi lệnh xuống thiết bị
+hide footbox
+autonumber "<b>[0]"
+
+Application -> DeviceService: call register/deleteDevice function
+DeviceService -> Onem2m: build and call function
+Onem2m -> HttpClient: build and send message
+HttpClient -> IotPlatform: send http request
+IotPlatform -> HttpClient: response message
+HttpClient -> Onem2m: response message
+Onem2m -> DeviceService: response message
+DeviceService -> Application: response message
+@enduml

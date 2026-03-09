@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<style>
+  table {
+    border-collapse: collapse;
+  }
+</style>
+<body style="margin: 0; padding: 0;">
+
+<div style="width: 100% !important;">
+
+  <div style="margin: auto; width: 90%;border: 1px solid #c5c5c5;   background-color: white !important;">
+    <div style="width: 100% !important; " >
+      <table style="width: 100%">
+        <tr>
+          <td style="color: white; padding: 16px 0px 16px 8px; font-size: 16px; background: #035397;"><b>BOS - VNPT TECHNOLOGY</b></td>
+        </tr>
+      </table>
+<!--      <h3 style="color: white; padding: 16px"></h3>-->
+    </div>
+    <div >
+      <table style="">
+        <tr>
+          <td style="padding-left: 16px; padding-top: 8px"><span th:text="#{email.activation.greeting(${receiver.getFullName()})}"></span>,</td>
+        </tr>
+        <tr>
+          <td style="padding-left: 16px"><span th:text="${header}"></span></td>
+        </tr>
+        <tr>
+          <td style="padding-left: 16px">
+
+            <div th:each="product,iter  : ${products}" >
+<!--              <hr th:if="${iter.index > 0 and product.getRoot()}"></hr>-->
+
+              <table style="width: 100%;background: #fafafa; ">
+                <tr>
+                  <td colspan="2" style="padding: 16px; padding-bottom: 0px"><b><span style="text-transform: uppercase;color: #035397" th:text="${product.getName()}"></span></b></td>
+                </tr>
+                <tr>
+                  <td style="width: 50%;padding: 16px;"  >
+                    <table style="border-collapse: collapse; width: 100%">
+                      <tr>
+                        <th style="text-align: left;border: 1px solid #ddd;padding: 6px" th:text="'Năm ' + ${year}"></th>
+                        <td  th:each="deviceCount : ${product.getDeviceCounts()}">
+                          <td style="border: 1px solid #ddd;padding: 4px 4px 0px 4px;font-weight: bold" th:text="${deviceCount.getTime()}"></td>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th style="text-align: left;border: 1px solid #ddd;padding: 6px">Xuất bán</th>
+                        <td  th:each="deviceCount : ${product.getDeviceCounts()}">
+                          <td style="border: 1px solid #ddd;padding: 4px 4px 0px 4px" th:text="${deviceCount.getExported()}"></td>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th style="text-align: left;border: 1px solid #ddd;padding: 6px">Luỹ kế XB</th>
+                        <td  th:each="deviceCount : ${product.getDeviceCounts()}">
+                          <td style="border: 1px solid #ddd;padding: 4px 4px 0px 4px" th:text="${deviceCount.getExportedAccum()}"></td>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th style="text-align: left;border: 1px solid #ddd;padding: 6px">Kích hoạt</th>
+                        <td  th:each="deviceCount : ${product.getDeviceCounts()}">
+                          <td style="border: 1px solid #ddd;padding: 4px 4px 0px 4px" th:text="${deviceCount.getActivated()}"></td>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th style="text-align: left;border: 1px solid #ddd;padding: 6px">Luỹ kế KH</th>
+                        <td  th:each="deviceCount : ${product.getDeviceCounts()}">
+                          <td style="border: 1px solid #ddd;padding: 4px 4px 0px 4px" th:text="${deviceCount.getActivatedAccum()}"></td>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  <td style="width: 50%;padding: 16px;"  >
+                    <img th:src="${product.getCid()}" />
+                  </td>
+                </tr>
+              </table>
+              <br></br>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <table>
+        <tr>
+          <td style="padding-left: 16px; padding-top: 16px"><a href="https://dac.vnpt-technology.vn:8443" style="color: #035397 !important;">Bấm vào đây để truy cập hệ thống</a></td>
+        </tr>
+        <tr>
+          <td style="padding-left: 16px"><span style="color: darkgray;margin-bottom: 0px;padding-left: 4px;"> <em th:text="#{email.signature}"></em></span></td>
+        </tr>
+        <tr>
+          <td style="padding-left: 12px;padding-bottom: 16px">
+            <img src="https://dac.vnpt-technology.vn:8443/api/download?filePath=attachment/images/logo_resize.png"/>
+          </td>
+        </tr>
+      </table>
+      <p></p>
+    </div>
+
+  </div >
+  <p style="text-align: center">&nbsp;</p>
+</div>
+</body>
+</html>

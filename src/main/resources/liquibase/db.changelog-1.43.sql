@@ -1,0 +1,1 @@
+ALTER TABLE `master_devices` ADD COLUMN `gpon` varchar(255) ;

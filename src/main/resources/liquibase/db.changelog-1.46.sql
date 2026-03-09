@@ -1,0 +1,41 @@
+CREATE TABLE `man_routing` (
+                               `id` bigint(20) NOT NULL AUTO_INCREMENT,
+                               `created_by` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci DEFAULT NULL,
+                               `updated_by` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci DEFAULT NULL,
+                               `created` bigint(20) DEFAULT NULL,
+                               `updated` bigint(20) DEFAULT NULL,
+                               `active` tinyint(4) DEFAULT '1',
+                               `tenant_id` bigint(20) DEFAULT '0',
+                               `code` varchar(50) DEFAULT NULL,
+                               `version` varchar(10) DEFAULT NULL,
+                               `product_name` varchar(255) DEFAULT NULL,
+                               `product_code` varchar(255) DEFAULT NULL,
+                               `note` varchar(255) DEFAULT NULL,
+                               `date` bigint(20) DEFAULT NULL,
+                               `productivity` bigint(20) DEFAULT NULL,
+                               `status` int(4) DEFAULT NULL,
+                               PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8;
+
+CREATE TABLE `man_routing_detail` (
+                                      `id` bigint(20) NOT NULL AUTO_INCREMENT,
+                                      `created_by` varchar(255) DEFAULT NULL,
+                                      `updated_by` varchar(255) DEFAULT NULL,
+                                      `created` bigint(20) DEFAULT NULL,
+                                      `updated` bigint(20) DEFAULT NULL,
+                                      `active` tinyint(4) DEFAULT NULL,
+                                      `tenant_id` bigint(20) DEFAULT NULL,
+                                      `routing_id` bigint(20) DEFAULT NULL,
+                                      `stage` varchar(255) DEFAULT NULL,
+                                      `station_name` varchar(255) DEFAULT NULL,
+                                      `station_id` varchar(255) DEFAULT NULL,
+                                      `description` varchar(255) DEFAULT NULL,
+                                      `labor_time` double DEFAULT NULL,
+                                      `machine_time` double DEFAULT NULL,
+                                      `cycle_time` double DEFAULT NULL,
+                                      `productivity` double DEFAULT NULL,
+                                      `worker_quantity` int(11) DEFAULT NULL,
+                                      `station_quantity` int(11) DEFAULT NULL,
+                                      `spec` int(5) DEFAULT NULL,
+                                      PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8;

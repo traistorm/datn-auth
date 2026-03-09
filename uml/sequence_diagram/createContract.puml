@@ -1,0 +1,11 @@
+@startuml
+skinparam defaultFontName Verdana
+title Luồng tạo hợp đồng
+hide footbox
+autonumber "<b>[0]"
+User -> Webapp : create contract
+Webapp -> ContractService: call create function
+ContractService -> ContractService: save
+ContractService --> Webapp: response message
+Webapp --> User : alert message
+@enduml

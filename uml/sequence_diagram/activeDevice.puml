@@ -1,0 +1,30 @@
+@startuml
+skinparam defaultFontName Verdana
+@startuml
+skinparam defaultFontName Verdana
+title Api cập nhật thông tin kích hoạt thiết bị từ ONE Mesh/ ONE Home
+hide footbox
+autonumber "<b>[0]"
+
+3rdApplication -> DeviceEndpoint: Send http request
+note left
+ Rest Api: /api/devices/active
+ Post body: DevicesActive
+end note
+DeviceEndpoint -> DeviceService: call activeDevices function
+alt isValidData
+    alt exist Device in DAC
+    DeviceService -> DeviceService: Update devices
+    else
+    DeviceService -> DeviceService: Create new devices
+    end
+    DeviceService -> DeviceService:  Save history change
+    alt isExceptionActiveDate
+        DeviceService -> DeviceService: Save exceptionActiveDate to log table
+    end
+else
+end
+DeviceService -> DeviceEndpoint: Response message, code
+DeviceEndpoint -> 3rdApplication: Response message, code
+
+@enduml

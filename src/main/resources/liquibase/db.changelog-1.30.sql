@@ -1,0 +1,1 @@
+alter table master_devices add column inventory_request_transfer_number  varchar(255) default null;

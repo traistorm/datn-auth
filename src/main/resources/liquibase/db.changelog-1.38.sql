@@ -1,0 +1,1 @@
+ALTER TABLE `dac_orders` ADD COLUMN `end_order_date` bigint(20) COMMENT 'Ngày kết thúc đơn hàng' ;

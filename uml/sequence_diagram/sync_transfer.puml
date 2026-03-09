@@ -1,0 +1,14 @@
+@startuml
+skinparam defaultFontName Verdana
+title Đồng bộ thông tin xuất kho sang DMS
+hide footbox
+autonumber "<b>[0]"
+
+DAC -> DAC: transfer success
+DAC -> DMS_Database: serials
+note left
+ Connect: JDBC
+ insert into device ...
+end note
+
+@enduml

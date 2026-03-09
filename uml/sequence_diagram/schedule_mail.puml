@@ -1,0 +1,20 @@
+@startuml
+skinparam defaultFontName Verdana
+title Luồng định kỳ gửi báo cáo
+hide footbox
+autonumber "<b>[0]"
+
+Scheduler -> ReportConfig: get job information
+ReportConfig -> Scheduler: receives, time, and report type
+
+Scheduler ->ReportService: calculator report
+ReportService ->Scheduler: report result
+Scheduler -> MailService: create mail and send
+note left
+ Params {
+    receives,
+    report result
+ }
+end note
+
+@enduml

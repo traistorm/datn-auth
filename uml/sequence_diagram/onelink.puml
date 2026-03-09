@@ -1,0 +1,26 @@
+@startuml
+skinparam defaultFontName Verdana
+title Luồng đồng bộ thông tin kích hoạt của ONT và STB
+hide footbox
+autonumber "<b>[0]"
+
+OneLink -> GNMS: request devices active
+note left
+ Schedule: 00:00 AM
+end note
+GNMS ->OneLink: reponse devices activated
+OneLink -> UMP: frequest devices active
+UMP ->OneLink: reponse  devices activated
+OneLink ->OneLink: log file
+note left
+ file CSV: Serial, ActiveTime
+end note
+DAC <->OneLink: get log file by FTP
+note left
+ Schedule: 01:00 AM
+end note
+DAC ->DAC: Handle file
+note left
+ Read, validate and save to DB
+end note
+@enduml

@@ -1,0 +1,1 @@
+ALTER TABLE master_device_history add column action_type int(5) default 0;

@@ -1,0 +1,15 @@
+@startuml
+skinparam defaultFontName Verdana
+title oneSME SSO
+hide footbox
+autonumber "<b>[0]"
+
+User -> IoT_Platform: go to market
+IoT_Platform -> oneSME: get token sso
+note left
+ email
+end note
+oneSME -> IoT_Platform: token sso
+IoT_Platform -> oneSME: redirect with token sso
+
+@enduml

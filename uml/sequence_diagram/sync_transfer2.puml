@@ -1,0 +1,14 @@
+@startuml
+skinparam defaultFontName Verdana
+title Đồng bộ thông tin xuất kho sang One Mesh
+hide footbox
+autonumber "<b>[0]"
+
+DAC -> DAC: transfer success
+DAC -> Mesh: serials
+note left
+ Rest Api
+ Post body: [{serial},..]
+end note
+
+@enduml

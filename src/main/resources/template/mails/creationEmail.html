@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<style>
+    table {
+        border-collapse: collapse;
+    }
+</style>
+<body style="margin: 0; padding: 0;">
+
+<div style="width: 100% !important; " >
+
+    <div style="margin: auto; width: 70%;border: 1px solid #c5c5c5;   background-color: white !important;">
+        <div style="width: 100% !important; " >
+            <table style="width: 100%">
+                <tr>
+                    <td style="color: white; padding: 16px 0px 16px 8px; font-size: 16px; background: #035397;"><b>BOS - VNPT TECHNOLOGY</b></td>
+                </tr>
+            </table>
+            <!--      <h3 style="color: white; padding: 16px"></h3>-->
+        </div>
+        <div>
+            <table>
+                <tr>
+                    <td style="padding-left: 16px; padding-top: 8px">
+                        <span th:text="#{email.activation.greeting(${user.fullName})}"></span>,
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding-left: 16px">
+                        <span>
+                            Tài khoản <span th:text="${user.email}"></span> vừa được tạo trên hệ thống BOS.
+                        </span>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding-left: 16px">
+                        <a style="text-align: center; color: #035397 !important;" th:href="${RESET_URL}">
+                            Vui lòng bấm vào đây để truy cập hệ thống và đặt mật khẩu
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding-left: 16px;padding-top: 16px"><p style="color: darkgray;margin-bottom: 0px;padding-left: 4px;"> <em th:text="#{email.signature}"></em></p></td>
+                </tr>
+                <tr>
+                    <td style="padding-left: 12px; padding-bottom: 16px">
+                        <img src="https://dac.vnpt-technology.vn:8443/api/download?filePath=attachment/images/logo_resize.png"/>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+    </div >
+    <p style="text-align: center">&nbsp;</p>
+</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

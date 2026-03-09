@@ -1,0 +1,13 @@
+@startuml
+skinparam defaultFontName Verdana
+title Luồng lấy thông tin ứng dụng
+hide footbox
+autonumber "<b>[0]"
+
+Application -> ApplicationService: call getAppDetail function
+ApplicationService -> HttpClient: build and send message
+HttpClient -> IotPlatform: send http request
+IotPlatform -> HttpClient: response message
+HttpClient -> ApplicationService: response message
+ApplicationService -> Application: response message
+@enduml

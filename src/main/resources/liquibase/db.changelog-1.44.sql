@@ -1,0 +1,1 @@
+ALTER TABLE `master_companies` ADD COLUMN `tax_code` varchar(255) ;

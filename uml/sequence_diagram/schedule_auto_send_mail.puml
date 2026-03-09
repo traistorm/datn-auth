@@ -1,0 +1,20 @@
+@startuml
+skinparam defaultFontName Verdana
+title Schedule Report -  Auto Send Mail
+hide footbox
+autonumber "<b>[0]"
+
+alt Check timer -> on time
+    ScheduleService  -> ScheduleReportService  : call report function
+    ScheduleReportService -> ScheduleReportService: statistics data
+    ScheduleReportService -> renderChartService : send data to render chart
+    renderChartService -> NodeServer : call function renderByNodeServer(data) and wait response
+    NodeServer -> NodeServer: render Chart and save in folder attachment/reports
+    NodeServer -> renderChartService: send response status(successfully/failed)
+    renderChartService -> ScheduleReportService  : send path image/id
+    ScheduleReportService -> MailService: send template mail
+    MailService  -> Receiver : send  mail
+else Not on time
+    ScheduleService -> ScheduleService : do nothing
+end
+@enduml

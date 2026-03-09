@@ -1,0 +1,18 @@
+@startuml
+skinparam defaultFontName Verdana
+title Luồng tạo đơn hàng
+hide footbox
+autonumber "<b>[0]"
+User -> Webapp: create order
+Webapp -> OrderService: call create function
+OrderService -> ContractService: call simpleGet function
+ContractService --> OrderService: contract object
+OrderService -> OrderService : save
+OrderService -> RequestService: call create/update function
+OrderService -> ContractService: call update function
+alt order.getProject is not null
+OrderService -> ProjectService: call createByName function
+end
+OrderService --> Webapp: response message
+Webapp --> User: alert message
+@enduml

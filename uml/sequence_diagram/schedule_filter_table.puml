@@ -1,0 +1,24 @@
+@startuml
+skinparam defaultFontName Verdana
+title Schedule Report -  Filter Table
+hide footbox
+autonumber "<b>[0]"
+
+User -> Webapp:  call getPageByFilter function
+note left
+    filter {
+        email,
+        model,
+        type,
+        trade,
+        name,
+        typeReport
+    }
+    end note
+Webapp -> ReceiverEndPoint: send request
+ReceiverEndPoint -> ReceiverService: call getPage function
+ReceiverService -> ReceiverService: query database by filter
+ReceiverService -> ReceiverEndPoint: send data response
+ReceiverEndPoint -> Webapp: send response
+Webapp -> User: send response
+@enduml

@@ -1,0 +1,1 @@
+ALTER TABLE master_device_history add column old_location varchar(255);

@@ -1,0 +1,1 @@
+alter table master_devices add column area_accounting_code  varchar(255) default null;

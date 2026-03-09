@@ -1,0 +1,30 @@
+@startuml
+skinparam defaultFontName Verdana
+title Schedule Report - Create/Update Receiver
+hide footbox
+autonumber "<b>[0]"
+
+User -> Webapp: call create/update receiver function
+note left
+ Receiver {
+    email,
+    name,
+    typeReports,
+    deviceModelIds,
+    deviceTypeIds,
+    tradeIds,
+ }
+end note
+Webapp -> Webapp: validate model Receiver
+alt Check -> valid
+Webapp -> ReceiverEndPoint: send request
+ReceiverEndPoint -> ReceiverService: call the corresponding function
+ReceiverService -> ReceiverService: do create/update on request
+ReceiverService -> ReceiverEndPoint: response message (successfully or failed)
+ReceiverEndPoint -> Webapp: response message
+Webapp -> User: response message
+else Check -> not valid
+    Webapp -> User : message error validate
+end
+@enduml
+

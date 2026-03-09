@@ -1,0 +1,27 @@
+@startuml
+skinparam defaultFontName Verdana
+title Luồng tạo YCXK
+hide footbox
+autonumber "<b>[0]"
+
+User -> Webapp: create transfer
+Webapp -> TransferService: call create function
+TransferService -> OrderService: call get function
+OrderService --> TransferService: order object
+TransferService -> ContractService: call get function
+ContractService --> TransferService: contract object
+TransferService -> TransferService: save
+alt order.getProject not null
+      TransferService -> ProjectService:call createByName function
+      ProjectService --> TransferService: project object
+else
+end
+alt order.getContract not null
+      TransferService -> ProjectService:call createByName function
+      ProjectService --> TransferService: contract object
+else
+end
+TransferService -> TransferItemService: call save function
+TransferService -> Webapp: response message
+Webapp -> User: alert message
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+skinparam defaultFontName Verdana
+title IoT Platform create oneSME account
+hide footbox
+autonumber "<b>[0]"
+
+User -> IoT_Platform: register account
+IoT_Platform -> User: send active link via email
+User -> IoT_Platform: active account
+IoT_Platform -> IoT_Platform: create account success
+IoT_Platform -> oneSME: call Api create develop account
+
+alt New Email
+    oneSME -> oneSME : Create and active new develop account
+else Email existed
+    oneSME -> oneSME : Add role dev for email
+end
+
+oneSME -> IoT_Platform: response message
+
+@enduml
+
+@enduml

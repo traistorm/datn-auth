@@ -1,0 +1,1 @@
+ALTER TABLE `man_routing` ADD COLUMN `unique_code`  varchar(255) ;

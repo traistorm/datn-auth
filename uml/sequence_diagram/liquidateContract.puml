@@ -1,0 +1,13 @@
+@startuml
+skinparam defaultFontName Verdana
+title Luồng thanh lý hợp đồng
+hide footbox
+autonumber "<b>[0]"
+
+User -> Webapp: liquidate contract
+Webapp -> ContractService: call liquidate function
+ContractService -> ContractService: update
+ContractService ->OrderService: call update function
+ContractService --> Webapp: response message
+Webapp --> User : alert message
+@enduml

@@ -1,0 +1,1 @@
+ALTER TABLE `master_area` ADD COLUMN `mesh_area_id` bigint(20) ;

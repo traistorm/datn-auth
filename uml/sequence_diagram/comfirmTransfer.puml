@@ -1,0 +1,24 @@
+@startuml
+skinparam defaultFontName Verdana
+title Luồng xác nhận YCXK
+hide footbox
+autonumber "<b>[0]"
+User -> Webapp:  confirm transfer
+Webapp -> TransferItemService: call validateItem function
+TransferItemService -> InventoryService: call genInventoryTransfer function
+InventoryService -> HttpClient: send message
+HttpClient -> Inventory: send http request
+Inventory -> HttpClient: response message
+HttpClient -> InventoryService: response message
+InventoryService -> TransferItemService: response message
+TransferItemService -> TransferService: call setState function
+TransferService -> RequestService: call changeStatus function
+TransferService -> OrderService : call orderCalculatorStatus function
+TransferService -> TransferItemService : call updateState function
+OrderService -> OrderService : call changeStatus function
+OrderService -> ContractService : call changeStatusById function
+ContractService -> ContractService : call statusCalculator function
+TransferService -> TransferItemService:call updateState function
+TransferItemService -> Webapp: response message
+Webapp -> User : alert message
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+skinparam defaultFontName Verdana
+title Luồng CRUD nhóm, thêm, xóa thiết bị khỏi nhóm
+hide footbox
+autonumber "<b>[0]"
+
+Application -> GroupService: call CRUD, add/remove device
+GroupService -> HttpClient: build and send message
+HttpClient -> IotPlatform: send http request
+IotPlatform -> HttpClient: response message
+HttpClient -> GroupService: response message
+GroupService -> Application: response message
+@enduml
